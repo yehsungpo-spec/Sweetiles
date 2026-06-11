@@ -1,0 +1,920 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昇元窯業股份有限公司 | Sheng Yuan Ceramics</title>
+<meta name="description" content="昇元窯業 — 同步歐洲頂尖製磚技術，MIT驕傲。旗下擁有昇鈨、皮爾卡登、新元石、金元石四大磁磚品牌。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#070707;
+  --dark:#0f0f0f;
+  --dark2:#161616;
+  --gold:#c8a96e;
+  --gold-light:#e2c898;
+  --gold-dim:rgba(200,169,110,0.15);
+  --white:#f2f0eb;
+  --muted:rgba(242,240,235,0.55);
+  --border:rgba(200,169,110,0.18);
+  --border2:rgba(242,240,235,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--black);color:var(--white);font-family:'Space Grotesk','Noto Sans TC',sans-serif;overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gold);}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+
+/* ── CURSOR ── */
+#cur,#cur-ring{position:fixed;pointer-events:none;z-index:99999;border-radius:50%;transform:translate(-50%,-50%);transition:opacity .3s;}
+#cur{width:6px;height:6px;background:var(--gold);}
+#cur-ring{width:30px;height:30px;border:1px solid rgba(200,169,110,.5);transition:transform .12s ease-out,width .3s,height .3s,opacity .3s;}
+body:hover #cur,body:hover #cur-ring{opacity:1;}
+a:hover~#cur,button:hover~#cur{width:10px;height:10px;}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--black);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;transition:opacity .9s ease,visibility .9s ease;}
+#loader.out{opacity:0;visibility:hidden;}
+.ld-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,52px);font-weight:300;letter-spacing:6px;color:var(--white);}
+.ld-logo span{color:var(--gold);}
+.ld-bar{width:220px;height:1px;background:var(--dark2);overflow:hidden;}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:0%;transition:width .05s linear;}
+.ld-pct{font-size:10px;letter-spacing:5px;color:var(--gold);}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:28px 56px;display:flex;align-items:center;justify-content:space-between;transition:padding .5s,background .5s,border .5s;}
+nav.stuck{background:rgba(7,7,7,.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:16px 56px;border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;letter-spacing:3px;display:flex;align-items:center;gap:8px;}
+.nav-logo span{color:var(--gold);}
+.nav-logo small{font-size:9px;letter-spacing:4px;font-family:'Space Grotesk',sans-serif;font-weight:300;color:var(--muted);display:block;line-height:1;margin-top:4px;}
+.nav-center{display:flex;gap:36px;list-style:none;}
+.nav-center a{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);transition:color .3s;}
+.nav-center a:hover{color:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-btn{padding:11px 26px;border:1px solid var(--border);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);transition:all .3s;}
+.nav-btn:hover{background:var(--gold);color:var(--black);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{width:22px;height:1px;background:var(--white);transition:.3s;}
+
+/* ── HERO ── */
+#hero{position:relative;width:100vw;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+#hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;}
+#pcanvas{position:absolute;inset:0;width:100%;height:100%;}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(7,7,7,.7) 100%);}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,7,7,.1) 0%,rgba(7,7,7,.35) 60%,rgba(7,7,7,.95) 100%);}
+.hero-content{position:relative;z-index:5;text-align:center;padding:0 24px;}
+.hero-tag{font-size:10px;letter-spacing:7px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;opacity:0;animation:au .9s .6s forwards;}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(68px,13vw,180px);font-weight:300;line-height:.88;letter-spacing:-3px;margin-bottom:8px;opacity:0;animation:au 1s .9s forwards;}
+.hero-h1 em{font-style:italic;color:var(--gold);}
+.hero-h1 .line2{display:block;font-size:clamp(22px,4vw,52px);letter-spacing:16px;font-style:normal;color:var(--muted);font-weight:300;margin-top:16px;}
+.hero-sub{font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:52px;opacity:0;animation:au .9s 1.2s forwards;}
+.hero-actions{display:flex;gap:20px;justify-content:center;opacity:0;animation:au .9s 1.5s forwards;}
+.btn-gold{padding:16px 44px;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;transition:background .3s,transform .3s;display:inline-block;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline{padding:16px 44px;border:1px solid var(--border);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);transition:all .3s;display:inline-block;}
+.btn-outline:hover{border-color:var(--gold);background:rgba(200,169,110,.08);}
+.hero-scroll{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fi 1s 2.2s forwards;}
+.scroll-line{width:1px;height:56px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sl 2.2s ease-in-out infinite;}
+.scroll-txt{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-flex;animation:marquee 28s linear infinite;}
+.marquee-inner span{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);padding:0 40px;}
+.marquee-inner span b{color:var(--gold);font-weight:400;}
+
+/* ── STATS ── */
+#stats{padding:100px 56px;border-bottom:1px solid var(--border2);}
+.stats-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.stat-cell{padding:40px 48px;border-right:1px solid var(--border2);text-align:center;}
+.stat-cell:last-child{border-right:none;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,6vw,82px);font-weight:300;color:var(--gold);line-height:1;margin-bottom:10px;}
+.stat-num sup{font-size:.45em;vertical-align:top;margin-top:8px;display:inline-block;}
+.stat-lbl{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);}
+
+/* ── ABOUT ── */
+#about{padding:160px 56px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.sec-eyebrow{font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:16px;}
+.sec-eyebrow::before{content:'';width:36px;height:1px;background:var(--gold);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,68px);font-weight:300;line-height:1.08;margin-bottom:28px;}
+.sec-body{font-size:14.5px;line-height:1.95;color:var(--muted);margin-bottom:40px;}
+.about-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:48px;}
+.pill{padding:10px 22px;border:1px solid var(--border);font-size:11px;letter-spacing:2px;color:var(--muted);transition:all .3s;}
+.pill:hover{border-color:var(--gold);color:var(--gold);}
+.about-img-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px;}
+.aimg{overflow:hidden;background:var(--dark2);}
+.aimg:first-child{grid-row:span 2;}
+.aimg img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease;display:block;}
+.aimg:hover img{transform:scale(1.06);}
+.aimg-tall{min-height:340px;}
+.aimg-short{min-height:163px;}
+
+/* ── BRANDS ── */
+#brands{background:var(--dark);padding:160px 0;overflow:hidden;}
+.sec-header{text-align:center;padding:0 56px;margin-bottom:80px;}
+.sec-title-lg{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,7vw,96px);font-weight:300;line-height:1.0;}
+.brands-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border2);}
+.brand-card{padding:64px 44px;border-right:1px solid var(--border2);position:relative;overflow:hidden;transition:background .5s;display:block;color:var(--white);}
+.brand-card:last-child{border-right:none;}
+.brand-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.23,1,.32,1);}
+.brand-card:hover::after{transform:scaleX(1);}
+.brand-card:hover{background:rgba(200,169,110,.04);}
+.bc-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:rgba(200,169,110,.08);line-height:1;margin-bottom:36px;transition:color .4s;}
+.brand-card:hover .bc-num{color:rgba(200,169,110,.2);}
+.bc-name{font-size:16px;font-weight:500;letter-spacing:1px;margin-bottom:6px;}
+.bc-name-en{font-family:'Cormorant Garamond',serif;font-size:12px;color:var(--gold);letter-spacing:4px;font-style:italic;margin-bottom:22px;}
+.bc-desc{font-size:12.5px;line-height:1.8;color:var(--muted);margin-bottom:32px;}
+.bc-series{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.bc-tag{padding:5px 14px;border:1px solid var(--border);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.bc-link{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+.bc-link .arr{transition:transform .3s;}
+.brand-card:hover .bc-link .arr{transform:translateX(6px);}
+
+/* ── PRODUCTS / SERIES ── */
+#products{padding:160px 56px;}
+.prod-header{max-width:1320px;margin:0 auto 80px;display:flex;justify-content:space-between;align-items:flex-end;}
+.prod-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.prod-card{position:relative;aspect-ratio:2/3;overflow:hidden;cursor:pointer;}
+.prod-bg{position:absolute;inset:0;transition:transform .9s cubic-bezier(.25,.46,.45,.94);}
+.prod-card:hover .prod-bg{transform:scale(1.07);}
+.prod-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,7,.96) 0%,rgba(7,7,7,.2) 55%,transparent 100%);}
+.prod-content{position:absolute;bottom:0;left:0;right:0;padding:36px 32px;transform:translateY(8px);transition:transform .4s;}
+.prod-card:hover .prod-content{transform:translateY(0);}
+.prod-tag{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,38px);font-weight:300;margin-bottom:6px;}
+.prod-spec{font-size:11px;color:var(--muted);letter-spacing:1px;}
+.prod-hover-tag{position:absolute;top:28px;right:28px;padding:8px 16px;background:rgba(7,7,7,.7);border:1px solid var(--border);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .3s;}
+.prod-card:hover .prod-hover-tag{opacity:1;}
+/* Wood bg */
+.bg-wood{background:linear-gradient(135deg,#2a1f14 0%,#3d2e1e 30%,#5a4230 60%,#3d2e1e 100%);}
+/* Stone bg */
+.bg-stone{background:linear-gradient(135deg,#1c1e22 0%,#2d3036 40%,#3f4347 70%,#252729 100%);}
+/* Marble bg */
+.bg-marble{background:linear-gradient(135deg,#1a1a1e 0%,#2c2c32 30%,#3a3a42 60%,#1e1e24 100%);}
+/* Wood grain overlay */
+.bg-wood::after,.bg-stone::after,.bg-marble::after{content:'';position:absolute;inset:0;opacity:.2;}
+
+/* ── MAX SIZE SPEC ── */
+#spec{position:relative;overflow:hidden;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);}
+.spec-inner{max-width:1320px;margin:0 auto;padding:120px 56px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.spec-visual{display:flex;align-items:center;justify-content:center;}
+.spec-tile{border:1px solid var(--gold);position:relative;background:linear-gradient(135deg,rgba(200,169,110,.04),rgba(200,169,110,.12));transition:all .5s;}
+.spec-tile::before{content:'';position:absolute;inset:8px;border:1px solid rgba(200,169,110,.2);}
+.spec-tile-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;}
+.spec-num{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,52px);font-weight:300;color:var(--gold);letter-spacing:2px;}
+.spec-unit{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);}
+.spec-info{}
+.spec-badge{display:inline-block;padding:6px 16px;border:1px solid var(--gold);font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;}
+.spec-big{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,96px);font-weight:300;line-height:1;margin-bottom:16px;}
+.spec-big .x{color:var(--gold);}
+.spec-desc{font-size:14px;line-height:1.9;color:var(--muted);}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px;}
+.spec-cell{padding:20px 24px;background:var(--dark2);}
+.spec-cell-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.spec-cell-val{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;}
+
+/* ── NEWS ── */
+#news{padding:160px 56px;background:var(--dark);}
+.news-inner{max-width:1320px;margin:0 auto;}
+.news-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;}
+.news-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:3px;}
+.news-card{padding:44px 40px;background:var(--black);border:1px solid transparent;transition:border-color .3s,background .3s;display:block;color:var(--white);}
+.news-card.featured{grid-row:span 2;background:var(--dark2);display:flex;flex-direction:column;justify-content:flex-end;}
+.news-card:hover{border-color:var(--border);background:rgba(200,169,110,.04);}
+.news-date{font-size:10px;letter-spacing:4px;color:var(--gold);margin-bottom:16px;}
+.news-title{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,26px);font-weight:400;line-height:1.4;margin-bottom:14px;}
+.news-excerpt{font-size:12.5px;line-height:1.7;color:var(--muted);margin-bottom:28px;}
+.news-more{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;transition:gap .3s;}
+.news-card:hover .news-more{gap:14px;}
+.news-feat-label{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;padding:6px 14px;border:1px solid var(--border);display:inline-block;}
+
+/* ── ESG ── */
+#esg{padding:160px 56px;position:relative;overflow:hidden;text-align:center;border-top:1px solid var(--border2);}
+.esg-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(200,169,110,.07) 0%,transparent 70%);pointer-events:none;}
+.esg-label{font-size:9px;letter-spacing:7px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;}
+.esg-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,7vw,96px);font-weight:300;line-height:1.0;margin-bottom:32px;max-width:900px;margin-left:auto;margin-right:auto;}
+.esg-body{font-size:15px;line-height:1.9;color:var(--muted);max-width:580px;margin:0 auto 52px;}
+.esg-pills{display:flex;gap:16px;justify-content:center;margin-bottom:52px;flex-wrap:wrap;}
+.esg-pill{padding:10px 24px;border:1px solid var(--border);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+
+/* ── CONTACT ── */
+#contact{padding:160px 56px;border-top:1px solid var(--border2);}
+.contact-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;}
+.contact-title{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,68px);font-weight:300;line-height:1.1;margin-bottom:52px;}
+.cinfo-list{display:flex;flex-direction:column;gap:28px;margin-bottom:52px;}
+.cinfo{display:flex;gap:20px;align-items:flex-start;}
+.cinfo-icon{width:42px;height:42px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;color:var(--gold);}
+.cinfo-body strong{display:block;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:5px;}
+.cinfo-body p{font-size:14px;line-height:1.6;color:var(--muted);}
+.contact-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.contact-map{background:var(--dark2);border:1px solid var(--border2);height:380px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:var(--muted);}
+.contact-map-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);}
+.map-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite;}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);border-top:1px solid var(--border2);padding:80px 56px 48px;}
+.foot-inner{max-width:1320px;margin:0 auto;}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:56px;padding-bottom:64px;border-bottom:1px solid var(--border2);}
+.foot-logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;letter-spacing:2px;margin-bottom:16px;}
+.foot-logo span{color:var(--gold);}
+.foot-tagline{font-size:12.5px;line-height:1.8;color:var(--muted);max-width:260px;margin-bottom:28px;}
+.foot-social{display:flex;gap:10px;}
+.foot-social a{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);transition:all .3s;}
+.foot-social a:hover{border-color:var(--gold);color:var(--gold);}
+.foot-col-title{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;}
+.foot-links{display:flex;flex-direction:column;gap:12px;}
+.foot-links a{font-size:12.5px;color:var(--muted);transition:color .3s;}
+.foot-links a:hover{color:var(--gold);}
+.foot-bottom{padding-top:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;}
+.foot-copy{font-size:11px;color:rgba(242,240,235,.25);}
+.foot-legal{display:flex;gap:24px;}
+.foot-legal a{font-size:11px;color:rgba(242,240,235,.25);transition:color .3s;}
+.foot-legal a:hover{color:var(--gold);}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform .9s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+.rv.d1{transition-delay:.1s;}
+.rv.d2{transition-delay:.2s;}
+.rv.d3{transition-delay:.3s;}
+.rv.d4{transition-delay:.4s;}
+.rv.d5{transition-delay:.5s;}
+
+/* ── KEYFRAMES ── */
+@keyframes au{to{opacity:1;transform:translateY(0);}}
+@keyframes fi{to{opacity:1;}}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,169,110,.4);}50%{box-shadow:0 0 0 10px rgba(200,169,110,0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+/* ── MOBILE NAV PANEL ── */
+#mobile-nav{position:fixed;inset:0;background:var(--black);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:32px;transform:translateX(100%);transition:transform .5s cubic-bezier(.23,1,.32,1);}
+#mobile-nav.open{transform:translateX(0);}
+#mobile-nav a{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,6vw,48px);font-weight:300;letter-spacing:2px;color:var(--white);transition:color .3s;}
+#mobile-nav a:hover{color:var(--gold);}
+.close-btn{position:absolute;top:28px;right:28px;font-size:28px;cursor:pointer;color:var(--muted);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .nav-center,.nav-btn{display:none;}
+  .hamburger{display:flex;}
+  #about{grid-template-columns:1fr;gap:60px;padding:100px 32px;}
+  .brands-grid{grid-template-columns:repeat(2,1fr);}
+  .prod-grid{grid-template-columns:repeat(2,1fr);}
+  .news-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .news-card.featured{grid-row:auto;grid-column:span 2;}
+  .contact-inner{grid-template-columns:1fr;gap:60px;padding:100px 32px;}
+  .spec-inner{grid-template-columns:1fr;padding:80px 32px;}
+  .foot-top{grid-template-columns:1fr 1fr;gap:40px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .stat-cell{border-bottom:1px solid var(--border2);}
+}
+@media(max-width:640px){
+  nav{padding:20px 24px;}
+  nav.stuck{padding:14px 24px;}
+  .brands-grid{grid-template-columns:1fr;}
+  .prod-grid{grid-template-columns:1fr;}
+  .news-grid{grid-template-columns:1fr;}
+  .news-card.featured{grid-column:auto;}
+  #news,#esg,#products,#brands,#stats{padding:100px 24px;}
+  .foot-top{grid-template-columns:1fr;}
+  footer{padding:60px 24px 32px;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">昇<span>元</span>窯業</div>
+  <div class="ld-bar"><div class="ld-fill" id="ld-fill"></div></div>
+  <div class="ld-pct" id="ld-pct">0%</div>
+</div>
+
+<!-- MOBILE NAV -->
+<div id="mobile-nav">
+  <span class="close-btn" id="close-nav">✕</span>
+  <a href="#about">關於我們</a>
+  <a href="#brands">旗下品牌</a>
+  <a href="#products">產品系列</a>
+  <a href="#news">最新消息</a>
+  <a href="#esg">ESG永續</a>
+  <a href="#contact">聯絡我們</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div>昇<span>元</span>窯業<small>SHENG YUAN CERAMICS</small></div>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#about">關於我們</a></li>
+    <li><a href="#brands">旗下品牌</a></li>
+    <li><a href="#products">產品系列</a></li>
+    <li><a href="#news">最新消息</a></li>
+    <li><a href="#esg">ESG</a></li>
+    <li><a href="#contact">聯絡我們</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://www.shengyuan-ceramics.com.tw/search" target="_blank" class="nav-btn">設計師選磚</a>
+    <div class="hamburger" id="ham-btn">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <video id="hero-video" autoplay muted loop playsinline>
+    <source src="bear.mp4" type="video/mp4">
+  </video>
+  <canvas id="pcanvas"></canvas>
+  <div class="hero-vignette"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Taiwan · Est. Since 1980s · MIT Premium</p>
+    <h1 class="hero-h1">
+      <em>昇元</em>窯業<span class="line2">Sheng Yuan Ceramics</span>
+    </h1>
+    <p class="hero-sub">同步歐洲頂尖技術 · 磁磚最大尺寸 80×180 cm</p>
+    <div class="hero-actions">
+      <a href="#brands" class="btn-gold">探索品牌</a>
+      <a href="#products" class="btn-outline">產品系列</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-txt">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner" id="marquee-inner">
+    <span><b>昇鈨磁磚</b> &nbsp;·&nbsp; 木紋系列</span>
+    <span><b>皮爾卡登</b> &nbsp;·&nbsp; 石紋系列</span>
+    <span><b>新元石</b> &nbsp;·&nbsp; 大理石紋</span>
+    <span><b>金元石</b> &nbsp;·&nbsp; 連紋大理石</span>
+    <span>最大尺寸 <b>80×180 cm</b></span>
+    <span><b>台灣精品獎</b> &nbsp;·&nbsp; 2022</span>
+    <span><b>ESG 永續報告書</b> &nbsp;·&nbsp; 淨零建築</span>
+    <span>桃園 <b>觀音區</b> &nbsp;·&nbsp; 製造廠</span>
+    <span><b>昇鈨磁磚</b> &nbsp;·&nbsp; 木紋系列</span>
+    <span><b>皮爾卡登</b> &nbsp;·&nbsp; 石紋系列</span>
+    <span><b>新元石</b> &nbsp;·&nbsp; 大理石紋</span>
+    <span><b>金元石</b> &nbsp;·&nbsp; 連紋大理石</span>
+    <span>最大尺寸 <b>80×180 cm</b></span>
+    <span><b>台灣精品獎</b> &nbsp;·&nbsp; 2022</span>
+    <span><b>ESG 永續報告書</b> &nbsp;·&nbsp; 淨零建築</span>
+    <span>桃園 <b>觀音區</b> &nbsp;·&nbsp; 製造廠</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid rv">
+    <div class="stat-cell rv d1">
+      <div class="stat-num">4<sup>+</sup></div>
+      <div class="stat-lbl">旗下品牌</div>
+    </div>
+    <div class="stat-cell rv d2">
+      <div class="stat-num">80<sup>×180</sup></div>
+      <div class="stat-lbl">最大磁磚尺寸 (cm)</div>
+    </div>
+    <div class="stat-cell rv d3">
+      <div class="stat-num">100<sup>%</sup></div>
+      <div class="stat-lbl">台灣製造 MIT</div>
+    </div>
+    <div class="stat-cell rv d4">
+      <div class="stat-num">35<sup>+</sup></div>
+      <div class="stat-lbl">台北建材展參與屆次</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div id="about">
+    <div>
+      <p class="sec-eyebrow rv">關於昇元窯業</p>
+      <h2 class="sec-title rv d1">自我超越<br>口碑豐收</h2>
+      <p class="sec-body rv d2">
+        昇元窯業股份有限公司深耕台灣磁磚產業多年，同步全球最頂尖製磚技術，以多元創意演繹瓷磚的質感與風貌。旗下昇鈨、皮爾卡登、新元石、金元石四大品牌，涵蓋木紋、石紋、大理石紋等多樣系列。
+      </p>
+      <p class="sec-body rv d3">
+        研發更貼近生活、適合每個世代、創造舒適安全的人性空間。最大磁磚尺寸達 80×180 cm，首創中板磁磚新規格，榮獲 2022 台灣精品獎肯定。
+      </p>
+      <div class="about-pills rv d4">
+        <span class="pill">設備技術</span>
+        <span class="pill">品質承諾</span>
+        <span class="pill">MIT驕傲</span>
+        <span class="pill">ESG永續</span>
+        <span class="pill">連紋磁磚</span>
+      </div>
+      <a href="https://www.shengyuan-ceramics.com.tw/about" target="_blank" class="btn-outline rv d5">深入了解 →</a>
+    </div>
+    <div class="about-img-grid rv d2">
+      <div class="aimg aimg-tall">
+        <img src="https://www.shengyuan-ceramics.com.tw/theme/v1/images/about-1_432_636.jpg" alt="昇元窯業簡介" loading="lazy">
+      </div>
+      <div class="aimg aimg-short">
+        <img src="https://www.shengyuan-ceramics.com.tw/theme/v1/images/about-2_432_636.jpg" alt="設備技術" loading="lazy">
+      </div>
+      <div class="aimg aimg-short">
+        <img src="https://www.shengyuan-ceramics.com.tw/theme/v1/images/about-3_432_636.jpg" alt="品質承諾" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="sec-header rv">
+    <p class="sec-eyebrow" style="justify-content:center;">旗下品牌</p>
+    <h2 class="sec-title-lg">Four<br><em style="font-style:italic;color:var(--gold)">Iconic</em><br>Brands</h2>
+  </div>
+  <div class="brands-grid">
+    <a href="https://www.shengyuan-ceramics.com.tw/information/tile/introduction" target="_blank" class="brand-card rv d1">
+      <div class="bc-num">01</div>
+      <div class="bc-name">昇鈨磁磚</div>
+      <div class="bc-name-en">Sheng Ti Ceramics</div>
+      <p class="bc-desc">源於石材、更勝石材。昇鈨磁磚以精湛工藝呈現自然紋理之美，為空間帶來無與倫比的質感體驗。</p>
+      <div class="bc-series">
+        <span class="bc-tag">木紋</span>
+        <span class="bc-tag">石紋</span>
+        <span class="bc-tag">大理石紋</span>
+      </div>
+      <span class="bc-link">探索品牌 <span class="arr">→</span></span>
+    </a>
+    <a href="https://www.shengyuan-ceramics.com.tw/information/pierrecardin/introduction" target="_blank" class="brand-card rv d2">
+      <div class="bc-num">02</div>
+      <div class="bc-name">皮爾卡登磁磚</div>
+      <div class="bc-name-en">Pierre Cardin Tile</div>
+      <p class="bc-desc">結合法國時尚精神，皮爾卡登磁磚將設計美學融入居家空間，展現獨特的歐式品味與精緻工藝。</p>
+      <div class="bc-series">
+        <span class="bc-tag">木紋</span>
+        <span class="bc-tag">石紋</span>
+        <span class="bc-tag">大理石紋</span>
+      </div>
+      <span class="bc-link">探索品牌 <span class="arr">→</span></span>
+    </a>
+    <a href="https://www.shengyuan-ceramics.com.tw/information/newyuan/introduction" target="_blank" class="brand-card rv d3">
+      <div class="bc-num">03</div>
+      <div class="bc-name">新元石磁磚</div>
+      <div class="bc-name-en">New Yuan Shi Tile</div>
+      <p class="bc-desc">以自然石材為靈感，新元石磁磚重現地球億萬年積累的紋理美學，為現代空間注入大地的沉穩氣息。</p>
+      <div class="bc-series">
+        <span class="bc-tag">木紋</span>
+        <span class="bc-tag">石紋</span>
+        <span class="bc-tag">大理石紋</span>
+      </div>
+      <span class="bc-link">探索品牌 <span class="arr">→</span></span>
+    </a>
+    <a href="https://www.shengyuan-ceramics.com.tw/information/jingyuan/introduction" target="_blank" class="brand-card rv d4">
+      <div class="bc-num">04</div>
+      <div class="bc-name">金元石磁磚</div>
+      <div class="bc-name-en">Jin Yuan Shi Tile</div>
+      <p class="bc-desc">金元石磁磚以奢華金屬質感與精緻石材紋理相融，打造高端奢華的空間視覺，彰顯主人的品味地位。</p>
+      <div class="bc-series">
+        <span class="bc-tag">木紋</span>
+        <span class="bc-tag">石紋</span>
+        <span class="bc-tag">大理石紋</span>
+      </div>
+      <span class="bc-link">探索品牌 <span class="arr">→</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="prod-header rv">
+    <div>
+      <p class="sec-eyebrow">產品系列</p>
+      <h2 class="sec-title" style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,58px);font-weight:300;">三大紋理系列</h2>
+    </div>
+    <a href="https://www.shengyuan-ceramics.com.tw/information/tile/series" target="_blank" class="btn-outline">查看全系列 →</a>
+  </div>
+  <div class="prod-grid">
+    <a href="https://www.shengyuan-ceramics.com.tw/information/tile/series/wood" target="_blank" class="prod-card rv d1">
+      <div class="prod-bg bg-wood"></div>
+      <!-- Wood grain SVG overlay -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.12" xmlns="http://www.w3.org/2000/svg">
+        <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+        <rect width="100%" height="100%" filter="url(#noise)"/>
+      </svg>
+      <div class="prod-grad"></div>
+      <div class="prod-hover-tag">查看系列</div>
+      <div class="prod-content">
+        <p class="prod-tag">Wood Grain · 自然木韻</p>
+        <h3 class="prod-name">木紋系列</h3>
+        <p class="prod-spec">最大尺寸 80×180 cm</p>
+      </div>
+    </a>
+    <a href="https://www.shengyuan-ceramics.com.tw/information/tile/series/stone" target="_blank" class="prod-card rv d2">
+      <div class="prod-bg bg-stone"></div>
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.15" xmlns="http://www.w3.org/2000/svg">
+        <filter id="noise2"><feTurbulence type="turbulence" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+        <rect width="100%" height="100%" filter="url(#noise2)"/>
+      </svg>
+      <div class="prod-grad"></div>
+      <div class="prod-hover-tag">查看系列</div>
+      <div class="prod-content">
+        <p class="prod-tag">Stone · 大地石感</p>
+        <h3 class="prod-name">石紋系列</h3>
+        <p class="prod-spec">最大尺寸 80×180 cm</p>
+      </div>
+    </a>
+    <a href="https://www.shengyuan-ceramics.com.tw/information/tile/series/marble" target="_blank" class="prod-card rv d3">
+      <div class="prod-bg bg-marble"></div>
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.2" xmlns="http://www.w3.org/2000/svg">
+        <filter id="noise3"><feTurbulence type="fractalNoise" baseFrequency="0.4 0.7" numOctaves="5" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+        <rect width="100%" height="100%" filter="url(#noise3)"/>
+        <!-- Marble vein lines -->
+        <line x1="10%" y1="30%" x2="60%" y2="80%" stroke="rgba(200,169,110,0.3)" stroke-width="0.5"/>
+        <line x1="30%" y1="10%" x2="90%" y2="60%" stroke="rgba(200,169,110,0.2)" stroke-width="0.3"/>
+        <line x1="0%" y1="70%" x2="40%" y2="100%" stroke="rgba(200,169,110,0.25)" stroke-width="0.4"/>
+      </svg>
+      <div class="prod-grad"></div>
+      <div class="prod-hover-tag">查看系列</div>
+      <div class="prod-content">
+        <p class="prod-tag">Marble · 奢華礦石</p>
+        <h3 class="prod-name">大理石紋系列</h3>
+        <p class="prod-spec">連紋技術 · 最大尺寸 80×180 cm</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- MAX SIZE SPEC -->
+<section id="spec">
+  <div class="spec-inner">
+    <div class="spec-visual rv">
+      <!-- Animated tile diagram -->
+      <div id="tile-diagram" style="position:relative;width:260px;height:260px;display:flex;align-items:center;justify-content:center;">
+        <div class="spec-tile" id="spec-tile-el" style="width:130px;height:200px;">
+          <div class="spec-tile-inner">
+            <div class="spec-num">80×180</div>
+            <div class="spec-unit">cm</div>
+          </div>
+        </div>
+        <!-- Corner accents -->
+        <div style="position:absolute;top:16px;left:16px;width:20px;height:20px;border-top:1px solid var(--gold);border-left:1px solid var(--gold);"></div>
+        <div style="position:absolute;top:16px;right:16px;width:20px;height:20px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);"></div>
+        <div style="position:absolute;bottom:16px;left:16px;width:20px;height:20px;border-bottom:1px solid var(--gold);border-left:1px solid var(--gold);"></div>
+        <div style="position:absolute;bottom:16px;right:16px;width:20px;height:20px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold);"></div>
+        <!-- Orbit ring -->
+        <div style="position:absolute;inset:-30px;border:1px dashed rgba(200,169,110,.15);border-radius:50%;animation:float 4s ease-in-out infinite;"></div>
+      </div>
+    </div>
+    <div class="spec-info rv d2">
+      <span class="spec-badge">最大規格 Maximum Size</span>
+      <div class="spec-big">80 <span class="x">×</span> 180</div>
+      <div class="spec-unit" style="font-size:14px;margin-bottom:24px;letter-spacing:6px;">CENTIMETERS</div>
+      <p class="spec-desc">昇元窯業首創中板磁磚新規格，磁磚最大尺寸達 80×180 cm，引領台灣建材產業進入大板時代。斷紋有解，連紋磁磚技術突破傳統限制，打造渾然天成的空間美學。</p>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <div class="spec-cell-lbl">寬度</div>
+          <div class="spec-cell-val">80 cm</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-cell-lbl">長度</div>
+          <div class="spec-cell-val">180 cm</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-cell-lbl">技術特色</div>
+          <div class="spec-cell-val" style="font-size:16px;">連紋技術</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-cell-lbl">認證</div>
+          <div class="spec-cell-val" style="font-size:16px;">台灣精品獎</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="news-inner">
+    <div class="news-header rv">
+      <div>
+        <p class="sec-eyebrow">最新消息</p>
+        <h2 class="sec-title" style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,58px);font-weight:300;">Latest News</h2>
+      </div>
+      <a href="https://www.shengyuan-ceramics.com.tw/news" target="_blank" class="btn-outline">所有消息 →</a>
+    </div>
+    <div class="news-grid rv d1">
+      <a href="https://www.shengyuan-ceramics.com.tw/news/昇元窯業參與2025「台北國際建築建材暨產品展」-62.html" target="_blank" class="news-card featured">
+        <span class="news-feat-label">最新 Featured</span>
+        <div>
+          <p class="news-date">Jan 01 · 2026</p>
+          <h3 class="news-title">昇元窯業參與2025「台北國際建築建材暨產品展」</h3>
+          <p class="news-excerpt">昇元窯業首創中板磁磚新規格引注目，ESG永續產品開啟空間新篇章，展示最新 80×180 cm 大板磁磚技術。</p>
+          <span class="news-more">了解更多 →</span>
+        </div>
+      </a>
+      <a href="https://www.shengyuan-ceramics.com.tw/news/昇元窯業回饋鄉里，贈車鶯歌區公所，共創美好家園。-61.html" target="_blank" class="news-card rv d2">
+        <p class="news-date">Sep 10 · 2024</p>
+        <h3 class="news-title">昇元窯業回饋鄉里，贈車鶯歌區公所</h3>
+        <p class="news-excerpt">共創美好家園，促進社區發展。</p>
+        <span class="news-more">了解更多 →</span>
+      </a>
+      <a href="https://www.shengyuan-ceramics.com.tw/news/昇元窯業參與2023「第35屆台北國際建築建材暨產品展」-60.html" target="_blank" class="news-card rv d3">
+        <p class="news-date">Dec 01 · 2023</p>
+        <h3 class="news-title">參與2023台北國際建築建材展</h3>
+        <p class="news-excerpt">第35屆台北國際建築建材暨產品展。</p>
+        <span class="news-more">了解更多 →</span>
+      </a>
+      <a href="https://www.shengyuan-ceramics.com.tw/news/榮獲台灣精品獎肯定的連紋磁磚！昇元窯業凝聚設計新焦-55.html" target="_blank" class="news-card rv d4">
+        <p class="news-date">Nov 23 · 2021</p>
+        <h3 class="news-title">榮獲台灣精品獎肯定！連紋磁磚</h3>
+        <p class="news-excerpt">昇元窯業凝聚設計新焦點。</p>
+        <span class="news-more">了解更多 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ESG -->
+<section id="esg">
+  <div class="esg-glow"></div>
+  <div style="position:relative;z-index:1;">
+    <p class="esg-label rv">ESG 永續報告書</p>
+    <h2 class="esg-title rv d1">磚注永續<br>美學共生</h2>
+    <p class="esg-body rv d2">淨零建築，始於足下。昇元窯業致力於永續發展，以負責任的製造方式，為下一代保留更美好的地球環境。</p>
+    <div class="esg-pills rv d3">
+      <span class="esg-pill">淨零排放</span>
+      <span class="esg-pill">綠色製造</span>
+      <span class="esg-pill">社會責任</span>
+      <span class="esg-pill">永續建築</span>
+    </div>
+    <a href="https://www.shengyuan-ceramics.com.tw/esg" target="_blank" class="btn-gold rv d4">閱讀 ESG 報告書</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="sec-eyebrow rv">聯絡我們</p>
+      <h2 class="contact-title rv d1">讓我們一起<br>打造美好空間</h2>
+      <div class="cinfo-list rv d2">
+        <div class="cinfo">
+          <div class="cinfo-icon">📍</div>
+          <div class="cinfo-body">
+            <strong>地址</strong>
+            <p>桃園市觀音區廣興里廣興一路137號</p>
+          </div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-icon">📞</div>
+          <div class="cinfo-body">
+            <strong>電話</strong>
+            <p>(03) 473-4017</p>
+          </div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-icon">📠</div>
+          <div class="cinfo-body">
+            <strong>傳真</strong>
+            <p>(03) 473-2586</p>
+          </div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-icon">✉️</div>
+          <div class="cinfo-body">
+            <strong>Email</strong>
+            <p>jing.yuean@msa.hinet.net</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-btns rv d3">
+        <a href="https://www.shengyuan-ceramics.com.tw/contact" target="_blank" class="btn-gold">傳送訊息</a>
+        <a href="https://www.shengyuan-ceramics.com.tw/sales/tile" target="_blank" class="btn-outline">銷售據點</a>
+      </div>
+    </div>
+    <div class="contact-map rv d2">
+      <div class="map-dot"></div>
+      <p class="contact-map-label">桃園市觀音區</p>
+      <p style="font-size:12px;color:var(--muted);text-align:center;padding:0 32px;">廣興里廣興一路137號<br>台灣製造 MIT</p>
+      <a href="https://maps.google.com/?q=桃園市觀音區廣興里廣興一路137號" target="_blank" class="btn-outline" style="margin-top:24px;">Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="foot-logo">昇<span>元</span>窯業</div>
+        <p class="foot-tagline">同步歐洲頂尖製磚技術，以多元創意演繹瓷磚的質感與風貌。MIT驕傲，台灣精品。</p>
+        <div class="foot-social">
+          <a href="https://www.shengyuan-ceramics.com.tw" target="_blank" title="官網">🌐</a>
+          <a href="mailto:jing.yuean@msa.hinet.net" title="Email">✉</a>
+          <a href="tel:0347734017" title="電話">📞</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">旗下品牌</div>
+        <div class="foot-links">
+          <a href="https://www.shengyuan-ceramics.com.tw/information/tile/introduction" target="_blank">昇鈨磁磚</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/information/pierrecardin/introduction" target="_blank">皮爾卡登磁磚</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/information/newyuan/introduction" target="_blank">新元石磁磚</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/information/jingyuan/introduction" target="_blank">金元石磁磚</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">產品系列</div>
+        <div class="foot-links">
+          <a href="https://www.shengyuan-ceramics.com.tw/information/tile/series/wood" target="_blank">木紋系列</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/information/tile/series/stone" target="_blank">石紋系列</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/information/tile/series/marble" target="_blank">大理石紋系列</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/bestsellers" target="_blank">暢銷品專區</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/search" target="_blank">設計師選磚</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">服務資源</div>
+        <div class="foot-links">
+          <a href="https://www.shengyuan-ceramics.com.tw/about" target="_blank">關於我們</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/news" target="_blank">最新消息</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/download" target="_blank">型錄下載</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/case" target="_blank">實績案例</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/applications" target="_blank">空間應用</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">企業資訊</div>
+        <div class="foot-links">
+          <a href="https://www.shengyuan-ceramics.com.tw/esg" target="_blank">ESG 永續報告書</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/encyclopedia" target="_blank">磁磚小百科</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/contact" target="_blank">聯絡我們</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/sales/tile" target="_blank">銷售據點</a>
+          <a href="https://www.shengyuan-ceramics.com.tw/privacy-policy" target="_blank">隱私政策</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2020–2026 昇元窯業股份有限公司 版權所有 · Sheng Yuan Ceramics Co., Ltd.</span>
+      <div class="foot-legal">
+        <a href="https://www.shengyuan-ceramics.com.tw/privacy-policy" target="_blank">隱私政策</a>
+        <a href="https://www.shengyuan-ceramics.com.tw/sitemap" target="_blank">網站地圖</a>
+        <a href="https://www.shengyuan-ceramics.com.tw" target="_blank">shengyuan-ceramics.com.tw</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- THREE.JS PARTICLES -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  // ── CURSOR ──
+  const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;
+    cur.style.left=mx+'px';cur.style.top=my+'px';
+  });
+  (function tickRing(){
+    rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+    ring.style.left=rx+'px';ring.style.top=ry+'px';
+    requestAnimationFrame(tickRing);
+  })();
+  document.querySelectorAll('a,button,.btn-gold,.btn-outline,.brand-card,.prod-card,.news-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{
+      cur.style.width='12px';cur.style.height='12px';
+      ring.style.width='48px';ring.style.height='48px';
+    });
+    el.addEventListener('mouseleave',()=>{
+      cur.style.width='6px';cur.style.height='6px';
+      ring.style.width='30px';ring.style.height='30px';
+    });
+  });
+
+  // ── LOADER ──
+  const fill=document.getElementById('ld-fill'),pct=document.getElementById('ld-pct'),loader=document.getElementById('loader');
+  let p=0;
+  const iv=setInterval(()=>{
+    p+=Math.random()*18+4;
+    if(p>=100){p=100;clearInterval(iv);setTimeout(()=>{loader.classList.add('out');},400);}
+    fill.style.width=p+'%';
+    pct.textContent=Math.floor(p)+'%';
+  },80);
+
+  // ── NAV SCROLL ──
+  const nav=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>{
+    nav.classList.toggle('stuck',window.scrollY>60);
+  });
+
+  // ── HAMBURGER ──
+  const ham=document.getElementById('ham-btn'),mobileNav=document.getElementById('mobile-nav'),closeNav=document.getElementById('close-nav');
+  ham.addEventListener('click',()=>mobileNav.classList.add('open'));
+  closeNav.addEventListener('click',()=>mobileNav.classList.remove('open'));
+  mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
+
+  // ── REVEAL ON SCROLL ──
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+  // ── THREE.JS PARTICLES ──
+  const canvas=document.getElementById('pcanvas');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,0.1,100);
+  camera.position.z=4;
+
+  const COUNT=4500;
+  const positions=new Float32Array(COUNT*3);
+  const speeds=new Float32Array(COUNT);
+  const offsets=new Float32Array(COUNT);
+
+  for(let i=0;i<COUNT;i++){
+    positions[i*3]=(Math.random()-0.5)*14;
+    positions[i*3+1]=(Math.random()-0.5)*8;
+    positions[i*3+2]=(Math.random()-0.5)*6;
+    speeds[i]=0.3+Math.random()*0.7;
+    offsets[i]=Math.random()*Math.PI*2;
+  }
+
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+
+  // Mixed gold and white particles
+  const colors=new Float32Array(COUNT*3);
+  for(let i=0;i<COUNT;i++){
+    const t=Math.random();
+    if(t<0.6){colors[i*3]=0.784;colors[i*3+1]=0.663;colors[i*3+2]=0.431;}// gold
+    else{colors[i*3]=0.95;colors[i*3+1]=0.94;colors[i*3+2]=0.92;}// white
+  }
+  geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+
+  const mat=new THREE.PointsMaterial({
+    size:.028,
+    vertexColors:true,
+    transparent:true,
+    opacity:.75,
+    blending:THREE.AdditiveBlending,
+    depthWrite:false,
+    sizeAttenuation:true
+  });
+
+  const points=new THREE.Points(geo,mat);
+  scene.add(points);
+
+  // Mouse influence
+  let mouseX=0,mouseY=0;
+  document.addEventListener('mousemove',e=>{
+    mouseX=(e.clientX/window.innerWidth-0.5)*2;
+    mouseY=-(e.clientY/window.innerHeight-0.5)*2;
+  });
+
+  // Animation
+  let t=0;
+  function animate(){
+    requestAnimationFrame(animate);
+    t+=0.005;
+    const pos=geo.attributes.position.array;
+    for(let i=0;i<COUNT;i++){
+      const ix=i*3,iy=i*3+1,iz=i*3+2;
+      pos[iy]+=Math.sin(t*speeds[i]+offsets[i])*0.0015;
+      pos[ix]+=Math.cos(t*speeds[i]*0.7+offsets[i])*0.001;
+    }
+    geo.attributes.position.needsUpdate=true;
+    points.rotation.y=t*0.04+mouseX*0.1;
+    points.rotation.x=t*0.02+mouseY*0.06;
+    camera.position.x+=(mouseX*0.4-camera.position.x)*0.03;
+    camera.position.y+=(mouseY*0.2-camera.position.y)*0.03;
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+
+  // ── MARQUEE CLONE for seamless loop ──
+  // Already set up in CSS
+})();
+</script>
+</body>
+</html>
